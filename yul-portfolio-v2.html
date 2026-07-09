@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yul Kim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f2ede0;
+    --ink:#1a1a17;
+    --lavender:#c9c3ea;
+    --olive:#787c33;
+    --brown:#5a3a26;
+    --mustard:#c3c23a;
+    --rust:#c0533c;
+    --line:#1a1a17;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--rust);color:var(--cream);}
+  a{color:inherit;text-decoration:none;}
+  em{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:26px 0;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s;}
+  .nav-links a:hover{border-color:var(--ink);}
+  .nav-cta{
+    border:1px solid var(--ink);
+    padding:9px 18px;
+    border-radius:100px;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--cream);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:20px 0 10px;}
+  .hero h1{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    font-size:clamp(64px,13vw,168px);
+    line-height:.86;
+    letter-spacing:-.01em;
+    margin:6px 0 0;
+    text-transform:uppercase;
+  }
+  .hero-sub{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    margin-top:22px;
+    flex-wrap:wrap;
+  }
+  .hero-sub p{
+    font-size:15.5px;
+    max-width:480px;
+    margin:0;
+  }
+  .hero-cta{
+    border:1px solid var(--ink);
+    padding:12px 22px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    background:var(--cream);
+    transition:background .2s,color .2s;
+  }
+  .hero-cta:hover{background:var(--ink);color:var(--cream);}
+
+  /* ---------- ICON ROW ---------- */
+  .icon-row{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:10px;
+    padding:56px 0 40px;
+    flex-wrap:wrap;
+  }
+  .icon-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    flex:1;
+    min-width:90px;
+  }
+  .icon-circle{
+    width:78px;height:78px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .icon-item span{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    text-align:center;
+    color:#3a3a34;
+  }
+  .icon-circle svg{width:38px;height:38px;}
+
+  /* ---------- INTRO STATEMENT ---------- */
+  .intro{
+    padding:50px 0 70px;
+    display:flex;
+    align-items:center;
+    gap:36px;
+  }
+  .intro-doodle{flex:0 0 90px;}
+  .intro-doodle svg{width:100%;height:auto;}
+  .intro p{
+    font-size:20px;
+    line-height:1.5;
+    max-width:680px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .intro-inner{
+    display:flex;
+    align-items:center;
+    gap:36px;
+    margin:0 auto;
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    border-top:1px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+    overflow:hidden;
+    padding:14px 0;
+    white-space:nowrap;
+  }
+  .marquee-track{
+    display:inline-block;
+    animation:scroll 22s linear infinite;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .marquee-track span{margin:0 18px;}
+  .marquee-track em{font-style:italic;font-family:'Fraunces',serif;}
+  @keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  /* ---------- COLOR BLOCK GRID ---------- */
+  .block-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:190px;
+  }
+  .block{
+    padding:26px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+  }
+  .block h3{
+    font-family:'Inter',sans-serif;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.2;
+    margin:0;
+    text-transform:uppercase;
+  }
+  .block h3 em{
+    display:block;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    text-transform:none;
+    font-size:19px;
+  }
+  .block .arrow{font-size:22px;}
+  .block .role-tag{
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    opacity:.65;
+  }
+  .b-lav{background:var(--lavender);color:var(--ink);}
+  .b-olive{background:var(--olive);color:var(--cream);}
+  .b-brown{background:var(--brown);color:var(--cream);}
+  .b-mustard{background:var(--mustard);color:var(--ink);}
+  .b-photo{
+    background:repeating-linear-gradient(135deg,#dcd6c4,#dcd6c4 2px,#cfc8b3 2px,#cfc8b3 4px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .b-photo svg{width:56%;height:56%;opacity:.85;}
+
+  /* ---------- ABOUT / STORY ---------- */
+  .story{padding:100px 0 70px;position:relative;}
+  .story-doodle-tl{position:absolute;top:60px;left:0;width:80px;}
+  .story-doodle-br{position:absolute;bottom:40px;right:0;width:90px;}
+  .story-inner{
+    max-width:640px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .story .eyebrow{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--rust);
+    margin-bottom:16px;
+  }
+  .story p{
+    font-size:17px;
+    line-height:1.65;
+    margin:0 0 16px;
+  }
+  .story p:last-child{margin-bottom:0;}
+
+  /* ---------- WORK / WRITING ---------- */
+  .work{padding:20px 0 90px;}
+  .work-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:34px;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .work-head h2{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    font-size:clamp(40px,6vw,64px);
+    text-transform:uppercase;
+    margin:0;
+  }
+  .work-list{border-top:1px solid var(--ink);}
+  .work-row{
+    display:grid;
+    grid-template-columns:60px 1fr 200px 30px;
+    align-items:center;
+    gap:18px;
+    padding:26px 0;
+    border-bottom:1px solid var(--ink);
+    transition:background .2s;
+  }
+  .work-row:hover{background:rgba(26,26,23,.04);}
+  .work-num{font-size:12px;font-weight:700;color:#8a8578;}
+  .work-title{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:22px;
+  }
+  .work-tag{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:#5a5648;
+  }
+  .work-arrow{font-size:20px;text-align:right;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--cream);
+    padding:80px 0 40px;
+    margin-top:40px;
+  }
+  footer h2{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    font-size:clamp(44px,7vw,88px);
+    text-transform:uppercase;
+    line-height:.95;
+    margin:0 0 30px;
+  }
+  footer h2 em{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    text-transform:none;
+    color:var(--mustard);
+  }
+  .foot-links{
+    display:flex;
+    gap:34px;
+    flex-wrap:wrap;
+    margin-bottom:60px;
+  }
+  .foot-links a{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    border-bottom:1px solid #4a4a44;
+    padding-bottom:4px;
+  }
+  .foot-links a:hover{border-color:var(--mustard);color:var(--mustard);}
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:#8a887e;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    border-top:1px solid #35342e;
+    padding-top:24px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  @media (max-width:860px){
+    .block-grid{grid-template-columns:repeat(2,1fr);}
+    .work-row{grid-template-columns:34px 1fr 30px;}
+    .work-tag{display:none;}
+    .icon-row{justify-content:center;}
+    .intro-inner{flex-direction:column;text-align:center;}
+    .intro-doodle{flex:0 0 auto;width:70px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+    </div>
+    <div style="font-weight:700;letter-spacing:.1em;">YULKIM.COM</div>
+    <a class="nav-cta" href="#contact">Let's Connect</a>
+  </nav>
+</div>
+
+<!-- ================= HERO ================= -->
+<div class="wrap hero">
+  <h1>YUL KIM</h1>
+  <div class="hero-sub">
+    <p>Political Science student at UW–Madison, bilingual in English and Korean, working at the intersection of <em>strategy</em> and <em>people</em>. Currently exploring marketing, minus the fluff.</p>
+    <a class="hero-cta" href="#work">See My Work →</a>
+  </div>
+</div>
+
+<!-- ================= ICON ROW ================= -->
+<div class="wrap icon-row">
+  <div class="icon-item">
+    <div class="icon-circle" style="background:var(--lavender);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a17" stroke-width="1.6"><path d="M5 9h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9z"/><path d="M5 9V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M9 4V2M15 4V2"/></svg>
+    </div>
+    <span>Barista</span>
+  </div>
+  <div class="icon-item">
+    <div class="icon-circle" style="background:var(--mustard);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a17" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+    </div>
+    <span>Interpreter</span>
+  </div>
+  <div class="icon-item">
+    <div class="icon-circle" style="background:var(--rust);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f2ede0" stroke-width="1.6"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6l-5 4H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+    </div>
+    <span>Marketing</span>
+  </div>
+  <div class="icon-item">
+    <div class="icon-circle" style="background:var(--olive);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f2ede0" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9C.7 8.4 2.5 5 6 5c2 0 3.5 1.2 4.5 2.6C11.5 6.2 13 5 15 5c3.5 0 5.3 3.4 3.5 7-2.5 4.5-6.5 9-6.5 9z"/></svg>
+    </div>
+    <span>Volunteering</span>
+  </div>
+  <div class="icon-item">
+    <div class="icon-circle" style="background:var(--brown);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f2ede0" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </div>
+    <span>Poli Sci</span>
+  </div>
+</div>
+
+<!-- ================= INTRO STATEMENT ================= -->
+<div class="wrap intro">
+  <div class="intro-inner">
+    <div class="intro-doodle">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M20 70 Q50 20 80 60" stroke="#c0533c" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="80" cy="60" r="4" fill="#c0533c"/>
+        <circle cx="20" cy="70" r="3" fill="#787c33"/>
+      </svg>
+    </div>
+    <p>At the core of it, I believe good marketing isn't about <em>trends</em> or <em>templates</em> — it's about actually understanding people. Growing up between the U.S. and Korea taught me to read a room fast, and switch how I show up depending on who's in it. Whether it's guiding tourists, pulling shots at 7am, or building a campaign, I'm most interested in the human part.</p>
+  </div>
+</div>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>OPEN TO OPPORTUNITIES</span><span>·</span><em>OPEN TO OPPORTUNITIES</em><span>·</span>
+    <span>OPEN TO OPPORTUNITIES</span><span>·</span><em>OPEN TO OPPORTUNITIES</em><span>·</span>
+    <span>OPEN TO OPPORTUNITIES</span><span>·</span><em>OPEN TO OPPORTUNITIES</em><span>·</span>
+    <span>OPEN TO OPPORTUNITIES</span><span>·</span><em>OPEN TO OPPORTUNITIES</em><span>·</span>
+  </div>
+</div>
+
+<!-- ================= COLOR BLOCK GRID (EXPERIENCE) ================= -->
+<div id="experience" class="block-grid">
+  <div class="block b-lav">
+    <div class="role-tag">CURRENT</div>
+    <h3>AI Marketing<br>Intern</h3>
+    <div class="arrow">→</div>
+  </div>
+  <div class="b-photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#5a3a26" stroke-width="1.3"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8" cy="8" r="1.5"/></svg>
+  </div>
+  <div class="block b-olive">
+    <div class="role-tag">CIEE PROGRAM</div>
+    <h3>Bilingual Tour<br>Guide &amp; Interpreter</h3>
+    <div class="arrow">→</div>
+  </div>
+  <div class="block b-mustard">
+    <div class="role-tag">FOUNDER</div>
+    <h3><em>ToDo Amor</em><br>Volunteer Initiative</h3>
+    <div class="arrow">→</div>
+  </div>
+
+  <div class="block b-brown">
+    <div class="role-tag">UW–MADISON</div>
+    <h3>Barista, Bean &amp;<br>Creamery Café</h3>
+    <div class="arrow">→</div>
+  </div>
+  <div class="b-photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#5a3a26" stroke-width="1.3"><path d="M12 2l2.4 6.5L21 11l-6.6 2.5L12 20l-2.4-6.5L3 11l6.6-2.5L12 2z"/></svg>
+  </div>
+  <div class="block b-lav">
+    <div class="role-tag">WMO</div>
+    <h3>LZ Management<br>Marketing Project</h3>
+    <div class="arrow">→</div>
+  </div>
+  <div class="block b-olive">
+    <div class="role-tag">CLUB</div>
+    <h3>Wisconsin Marketing<br>Organization</h3>
+    <div class="arrow">→</div>
+  </div>
+</div>
+
+<!-- ================= ABOUT / STORY ================= -->
+<div class="wrap story" id="about">
+  <svg class="story-doodle-tl" viewBox="0 0 100 60" fill="none"><path d="M10 30c15-25 65-25 80 0" stroke="#c3c23a" stroke-width="2"/><circle cx="10" cy="30" r="3" fill="#c0533c"/></svg>
+  <svg class="story-doodle-br" viewBox="0 0 100 100" fill="none"><rect x="20" y="20" width="60" height="60" rx="8" stroke="#787c33" stroke-width="2"/><path d="M35 50h30M50 35v30" stroke="#787c33" stroke-width="2"/></svg>
+  <div class="story-inner">
+    <div class="eyebrow">The Short Version</div>
+    <p>I'm a sophomore at UW–Madison studying Political Science, with minors in Business, Consulting, and History. I split my time between Madison and Seoul, which means I've spent a lot of my life translating — languages, cultures, and expectations — for other people.</p>
+    <p>That's why marketing clicked for me. It's not the design or the copywriting that pulls me in, it's the strategy behind getting a message to actually land with someone. I'm especially curious about how AI is changing that work, and what stays distinctly human about it.</p>
+    <p>When I'm not job hunting or in class, I'm probably making something to give away, thinking too hard about an outfit, or at a game.</p>
+  </div>
+</div>
+
+<!-- ================= WORK / WRITING ================= -->
+<div class="wrap work" id="work">
+  <div class="work-head">
+    <h2>Selected Work</h2>
+    <span style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5a5648;">Writing &amp; Projects</span>
+  </div>
+  <div class="work-list">
+    <div class="work-row">
+      <div class="work-num">01</div>
+      <div class="work-title">LZ Management Marketing Project</div>
+      <div class="work-tag">Marketing Strategy</div>
+      <div class="work-arrow">↗</div>
+    </div>
+    <div class="work-row">
+      <div class="work-num">02</div>
+      <div class="work-title">The Case Against Deception</div>
+      <div class="work-tag">Kantian Ethics · Pentagon Papers</div>
+      <div class="work-arrow">↗</div>
+    </div>
+    <div class="work-row">
+      <div class="work-num">03</div>
+      <div class="work-title">Freedom, On Paper</div>
+      <div class="work-tag">Postbellum Georgia Research</div>
+      <div class="work-arrow">↗</div>
+    </div>
+    <div class="work-row">
+      <div class="work-num">04</div>
+      <div class="work-title">Your next project goes here</div>
+      <div class="work-tag">Open slot</div>
+      <div class="work-arrow">↗</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER / CONTACT ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk<br><em>strategy.</em></h2>
+    <div class="foot-links">
+      <a href="mailto:youremail@example.com">Email</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Resume</a>
+    </div>
+    <div class="foot-bottom">
+      <span>Madison, WI — Seoul, KR</span>
+      <span>© Yul Kim</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
