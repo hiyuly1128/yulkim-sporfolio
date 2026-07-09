@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yul — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14171f;
+    --ink-soft:#1e2330;
+    --paper:#eee6d6;
+    --paper-dim:#d9cfb8;
+    --gold:#c69b3c;
+    --jade:#3f6b5d;
+    --blue:#4c6e91;
+    --text-muted:#9aa0b0;
+    --max:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--ink);}
+  a{color:inherit;}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;background:var(--gold);
+    display:inline-block;
+  }
+
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding-top:60px;
+    padding-bottom:60px;
+  }
+  .hero-bg-line{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.5;
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .hero-kor{
+    font-family:'Fraunces',serif;
+    font-weight:300;
+    font-style:italic;
+    font-size:19px;
+    color:var(--text-muted);
+    margin:14px 0 26px;
+    letter-spacing:.01em;
+  }
+  .hero h1{
+    font-size:clamp(48px,8vw,96px);
+    line-height:.98;
+    letter-spacing:-.01em;
+    color:var(--paper);
+    margin-top:18px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold);
+  }
+  .hero-role{
+    margin-top:26px;
+    font-size:17px;
+    max-width:520px;
+    color:#c9c4b4;
+  }
+  .hero-tags{
+    margin-top:34px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.06em;
+    padding:7px 13px;
+    border:1px solid var(--paper-dim);
+    border-radius:100px;
+    color:var(--paper-dim);
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:110px 0;position:relative;}
+  section.alt{background:var(--ink-soft);}
+  .section-head{margin-bottom:56px;}
+  .section-head h2{
+    font-size:clamp(30px,4vw,44px);
+    margin-top:14px;
+    color:var(--paper);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-body p{
+    font-size:17px;
+    color:#d3cebc;
+    margin:0 0 18px;
+  }
+  .about-body p:last-child{margin-bottom:0;}
+  .stat-list{
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+    border-left:1px solid var(--paper-dim);
+    padding-left:26px;
+  }
+  .stat-list div b{
+    display:block;
+    font-family:'Fraunces',serif;
+    font-size:15px;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .stat-list div span{
+    font-size:14.5px;
+    color:var(--text-muted);
+  }
+
+  /* ---------- EXPERIENCE (stitched thread) ---------- */
+  .timeline{
+    position:relative;
+    padding-left:52px;
+  }
+  .thread-svg{
+    position:absolute;
+    left:0;
+    top:6px;
+    bottom:6px;
+    width:40px;
+    z-index:0;
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:52px;
+    z-index:1;
+  }
+  .timeline-item:last-child{padding-bottom:0;}
+  .stitch-node{
+    position:absolute;
+    left:-52px;
+    top:4px;
+    width:40px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .stitch-node svg{width:100%;height:100%;}
+  .ti-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--gold);
+    letter-spacing:.06em;
+    margin-bottom:6px;
+  }
+  .ti-role{
+    font-family:'Fraunces',serif;
+    font-size:23px;
+    font-weight:600;
+    color:var(--paper);
+    margin-bottom:6px;
+  }
+  .ti-org{
+    font-size:14.5px;
+    color:var(--text-muted);
+    margin-bottom:12px;
+  }
+  .ti-desc{
+    font-size:15.5px;
+    color:#c9c4b4;
+    max-width:560px;
+  }
+
+  /* ---------- WORK / WRITING ---------- */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+  }
+  .work-card{
+    background:var(--ink-soft);
+    border:1px solid #2a3040;
+    border-radius:4px;
+    padding:30px;
+    position:relative;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .work-card:hover{
+    border-color:var(--gold);
+    transform:translateY(-3px);
+  }
+  .work-card .eyebrow{margin-bottom:16px;}
+  .work-card h3{
+    font-size:21px;
+    color:var(--paper);
+    margin-bottom:10px;
+    line-height:1.25;
+  }
+  .work-card p{
+    font-size:14.5px;
+    color:var(--text-muted);
+    margin:0;
+  }
+  .work-card .edit-note{
+    display:inline-block;
+    margin-top:16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--jade);
+    letter-spacing:.04em;
+  }
+
+  /* ---------- INTERESTS ---------- */
+  .interest-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:#2a3040;
+    border:1px solid #2a3040;
+  }
+  .interest-cell{
+    background:var(--ink);
+    padding:38px 30px;
+  }
+  .interest-cell .eyebrow{margin-bottom:14px;}
+  .interest-cell p{
+    font-size:15px;
+    color:#c9c4b4;
+    margin:0;
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    padding:110px 0 60px;
+    text-align:left;
+  }
+  footer h2{
+    font-size:clamp(34px,5vw,56px);
+    color:var(--paper);
+    max-width:600px;
+    line-height:1.1;
+  }
+  footer h2 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .contact-links{
+    margin-top:38px;
+    display:flex;
+    gap:34px;
+    flex-wrap:wrap;
+  }
+  .contact-links a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    text-decoration:none;
+    border-bottom:1px solid var(--paper-dim);
+    padding-bottom:3px;
+    color:var(--paper);
+    transition:border-color .2s ease,color .2s ease;
+  }
+  .contact-links a:hover{border-color:var(--gold);color:var(--gold);}
+  .foot-note{
+    margin-top:80px;
+    font-size:12.5px;
+    color:#555c6e;
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;gap:36px;}
+    .work-grid{grid-template-columns:1fr;}
+    .interest-row{grid-template-columns:1fr;}
+    section{padding:76px 0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .work-card{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <svg class="hero-bg-line" viewBox="0 0 1200 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M -50 650 Q 250 500 500 620 T 1000 560 T 1300 640" stroke="#c69b3c" stroke-width="1" fill="none" stroke-dasharray="2 10" stroke-linecap="round" opacity="0.35"/>
+    <path d="M -50 700 Q 300 780 600 690 T 1250 720" stroke="#3f6b5d" stroke-width="1" fill="none" stroke-dasharray="2 10" stroke-linecap="round" opacity="0.3"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Political Science · Marketing · Storytelling</div>
+    <div class="hero-kor">이야기와 전략 사이에서 — 두 언어, 두 세계를 잇는 사람</div>
+    <h1>Yul <em>Kim</em></h1>
+    <p class="hero-role">Sophomore at UW–Madison studying Political Science, with minors in Business, Consulting, and History. I work at the intersection of people and strategy — most drawn to the human side of marketing, and curious about where it's headed in an AI-driven world.</p>
+    <div class="hero-tags">
+      <span class="tag">BILINGUAL — EN / KR</span>
+      <span class="tag">UW–MADISON '29</span>
+      <span class="tag">SEOUL ↔ MADISON</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="alt" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">About</div>
+      <h2>Reading a room in two languages.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-body">
+        <p>I grew up moving between the U.S. and Korea, which means switching languages and cultural registers has always come naturally — code-switching isn't a skill I learned so much as a way I've always operated.</p>
+        <p>That background shapes how I think about marketing: less interested in the purely creative or technical execution, more drawn to the human interaction and strategy behind it — how a message actually lands with a specific person in a specific context. I'm especially curious about how AI is reshaping that work, and where human judgment still matters most.</p>
+        <p>Outside of coursework and internships, I care about making and gifting things, thinking about style and aesthetics, and staying active.</p>
+      </div>
+      <div class="stat-list">
+        <div><b>Based</b><span>Madison, WI / Seoul, KR</span></div>
+        <div><b>Languages</b><span>English, Korean</span></div>
+        <div><b>Studying</b><span>Political Science — Business, Consulting & History minors</span></div>
+        <div><b>Org</b><span>Wisconsin Marketing Organization</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Experience</div>
+      <h2>A few threads I've been pulling on.</h2>
+    </div>
+
+    <div class="timeline">
+      <svg class="thread-svg" viewBox="0 0 40 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 20 0 L 20 500" stroke="#c69b3c" stroke-width="1.5" stroke-dasharray="1 9" stroke-linecap="round"/>
+      </svg>
+
+      <div class="timeline-item">
+        <div class="stitch-node">
+          <svg viewBox="0 0 40 40"><line x1="10" y1="10" x2="30" y2="30" stroke="#c69b3c" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="10" x2="10" y2="30" stroke="#c69b3c" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ti-eyebrow">CURRENT</div>
+        <div class="ti-role">AI Marketing Intern</div>
+        <div class="ti-org">Double ME / The CAVE Seoul</div>
+        <div class="ti-desc">Working on marketing initiatives at the intersection of creative strategy and AI tools — [add 1–2 lines on a specific campaign, tool, or result you're proud of].</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="stitch-node">
+          <svg viewBox="0 0 40 40"><line x1="10" y1="10" x2="30" y2="30" stroke="#c69b3c" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="10" x2="10" y2="30" stroke="#c69b3c" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ti-eyebrow">STUDY ABROAD</div>
+        <div class="ti-role">Bilingual Tour Guide &amp; Interpreter</div>
+        <div class="ti-org">CIEE South Korea Study Abroad Program</div>
+        <div class="ti-desc">Guided and interpreted for visiting students, translating in real time between English and Korean across cultural, historical, and logistical contexts.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="stitch-node">
+          <svg viewBox="0 0 40 40"><line x1="10" y1="10" x2="30" y2="30" stroke="#c69b3c" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="10" x2="10" y2="30" stroke="#c69b3c" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ti-eyebrow">FOUNDER</div>
+        <div class="ti-role">ToDo Amor</div>
+        <div class="ti-org">Volunteer Initiative, Seoul</div>
+        <div class="ti-desc">Founded and ran a volunteer initiative — [add a line on the mission, who it served, and what you built].</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="stitch-node">
+          <svg viewBox="0 0 40 40"><line x1="10" y1="10" x2="30" y2="30" stroke="#c69b3c" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="10" x2="10" y2="30" stroke="#c69b3c" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ti-eyebrow">CAMPUS</div>
+        <div class="ti-role">Barista</div>
+        <div class="ti-org">Bean &amp; Creamery Café, Four Lakes Market — UW–Madison</div>
+        <div class="ti-desc">Fast-paced, high-volume service role — the kind of job that teaches you to read people quickly and stay steady under pressure.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK / WRITING ================= -->
+<section class="alt" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Selected Work &amp; Writing</div>
+      <h2>Things I've made and argued for.</h2>
+    </div>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="eyebrow">Marketing</div>
+        <h3>LZ Management Marketing Project</h3>
+        <p>Marketing strategy work completed with the Wisconsin Marketing Organization for a property management client.</p>
+        <span class="edit-note">→ add outcome, deliverable, or link</span>
+      </div>
+
+      <div class="work-card">
+        <div class="eyebrow">Writing — Ethics</div>
+        <h3>The Case Against Deception</h3>
+        <p>A Kantian ethics paper arguing for a moral duty against deception, using the Pentagon Papers as a case study.</p>
+        <span class="edit-note">→ link PDF or writing sample</span>
+      </div>
+
+      <div class="work-card">
+        <div class="eyebrow">Research</div>
+        <h3>Freedom, On Paper</h3>
+        <p>A historical research presentation on the legal and economic constraints placed on freed people in postbellum Georgia.</p>
+        <span class="edit-note">→ link slides or paper</span>
+      </div>
+
+      <div class="work-card">
+        <div class="eyebrow">Add your own</div>
+        <h3>Your next project</h3>
+        <p>This grid is built to grow — swap in new work, writing, or campaigns as you make them.</p>
+        <span class="edit-note">→ open slot</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTERESTS ================= -->
+<section id="interests">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Beyond Work</div>
+      <h2>What I'm into outside of it.</h2>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="interest-row">
+      <div class="interest-cell">
+        <div class="eyebrow">Style</div>
+        <p>An eye for aesthetics and clothing — how presentation communicates before a word is said.</p>
+      </div>
+      <div class="interest-cell">
+        <div class="eyebrow">Making</div>
+        <p>I like making and gifting things — there's something specific about creating with a person in mind.</p>
+      </div>
+      <div class="interest-cell">
+        <div class="eyebrow">Sports</div>
+        <p>Staying active and competitive — [swap in your sport or team of choice].</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Let's talk marketing, <em>strategy</em>, or where to grab coffee.</h2>
+    <div class="contact-links">
+      <a href="mailto:youremail@example.com">youremail@example.com</a>
+      <a href="#">LinkedIn ↗</a>
+      <a href="#">Resume ↗</a>
+    </div>
+    <div class="foot-note">MADISON, WI — SEOUL, KR / BUILT BY YUL</div>
+  </div>
+</footer>
+
+</body>
+</html>
